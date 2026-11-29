@@ -1,0 +1,18 @@
+name: form-test
+on:
+  push:
+    paths: ['.github/workflows/form-test.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send two test rows (POST and GET)
+        run: |
+          URL="https://script.google.com/macros/s/AKfycbxORMQAd6Msa96c_iDOQlHFcm0rr7PaqGua10cEje_h0G4So2Z3RYRHGOrOGFqlXS5EBw/exec"
+          echo "--- POST:"
+          curl -sSL --max-time 60 -H 'Content-Type: text/plain;charset=utf-8' \
+            --data-binary '{"name":"ТЕСТ POST Проверка","hours":"Петрозаводск","min":"01.01.2000","row":"0000 000001","reserve":true,"note":"ТЕСТ, удалить","days":{"1":"01.01.2020"}}' "$URL"
+          echo; echo "--- GET:"
+          curl -sSL --max-time 60 -G "$URL" --data-urlencode 'callback=t' \
+            --data-urlencode 'data={"name":"ТЕСТ GET Проверка","hours":"Петрозаводск","min":"01.01.2000","row":"0000 000002","reserve":true,"note":"ТЕСТ, удалить","days":{"1":"01.01.2020"}}'
+          echo

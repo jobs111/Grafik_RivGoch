@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F3F5F8">
-<title>Данные для оформления — Рив Гош, декабрь</title>
+<title>Анкета для оформления — Рив Гош, декабрь</title>
 <style>
 :root{--bg:#F3F5F8;--card:#fff;--ink:#17202B;--mute:#5E6B7A;--line:#D7DEE7;--acc:#1E5BD0;--acc-ink:#fff;--soft:#E6EEFB;--ok:#0D5E37;--ok-bg:#D8F1E4;--err:#9B2222}
 @media (prefers-color-scheme:dark){:root{--bg:#0F151D;--card:#18212C;--ink:#E7EDF4;--mute:#9AA7B6;--line:#2B3644;--acc:#6FA3FF;--acc-ink:#0B1220;--soft:#1B2A40;--ok:#8BE3B6;--ok-bg:#123A29;--err:#FFA5A5}}
@@ -49,17 +49,11 @@ input.bad,textarea.bad{border-color:var(--err)}
 <body>
 <main>
 <div id="formView">
-<h1>Данные для оформления на смены</h1>
-<p class="lead">Рив Гош, ТРК «Лотос Плаза», декабрь. Агентство-заказчик просит эти данные, чтобы оформить тебя на проект. Заполнение займёт пару минут — понадобится паспорт 📄</p>
+<h1>Анкета для оформления на смены</h1>
+<p class="lead">Рив Гош, ТРК «Лотос Плаза», декабрь. Агентство оформляет всех, кто выходит на смены, поэтому нужны паспортные данные. Займёт пару минут — держи паспорт под рукой 🙂</p>
 
 <section class="card trust">
-<h2>🔒 Куда уходят данные</h2>
-<ul>
-<li>Напрямую организатору — Даниилу (@BroniDan), в его личную закрытую таблицу.</li>
-<li>Эта страница ничего не хранит и никому не показывает.</li>
-<li>Данные нужны только для оформления на этот проект и передаются агентству-заказчику — больше никуда.</li>
-<li>Соединение защищено (HTTPS).</li>
-</ul>
+<p style="margin:0">💜 Анкета приходит напрямую Даниилу — он передаст данные агентству, чтобы тебя оформили на смены.</p>
 </section>
 
 <form id="f" class="card" novalidate autocomplete="on" onsubmit="return false">
@@ -90,19 +84,18 @@ input.bad,textarea.bad{border-color:var(--err)}
 <input type="text" id="when" inputmode="numeric" placeholder="15.06.2021" maxlength="10" autocomplete="off" enterkeyhint="done">
 <p class="err" id="e_when"></p>
 
-<label class="chk"><input type="checkbox" id="agree"><span>Даю согласие на обработку моих персональных данных и их передачу агентству-заказчику для оформления на проект</span></label>
+<label class="chk"><input type="checkbox" id="agree"><span>Согласна на обработку персональных данных для оформления на проект</span></label>
 <p class="err" id="e_agree"></p>
 </form>
 
-<button type="button" class="btn pri" id="send">Отправить данные</button>
+<button type="button" class="btn pri" id="send">Отправить анкету</button>
 <p class="hint" id="status" role="status"></p>
 </div>
 
 <section class="card done" id="okView" hidden>
-<div class="big">✅</div>
-<h2 style="margin-top:12px">Данные отправлены!</h2>
-<span class="badge">🔒 Получил только организатор</span>
-<p class="lead" style="margin:12px 0 0">Спасибо! Больше ничего делать не нужно. Если заметишь ошибку — просто напиши Даниилу в Telegram.</p>
+<div class="big">💜</div>
+<h2 style="margin-top:12px">Готово, спасибо!</h2>
+<p class="lead" style="margin:10px 0 0">Анкета отправлена, больше ничего делать не нужно. Если захочешь что-то поправить — просто напиши Даниилу в Telegram.</p>
 </section>
 
 <section class="card" id="failView" hidden>
@@ -163,7 +156,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxORMQAd6Msa96c_iDOQlH
     if (!w) wMsg = "Дата в формате ДД.ММ.ГГГГ";
     else if (w > now || (bd && w <= bd)) wMsg = "Проверь дату выдачи";
     rule("e_when", $("when"), wMsg);
-    rule("e_agree", null, $("agree").checked ? "" : "Поставь галочку согласия, чтобы отправить", $("agree"));
+    rule("e_agree", null, $("agree").checked ? "" : "Поставь галочку, чтобы отправить", $("agree"));
     if (first) { try { first.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { first.scrollIntoView(); } }
     return !first;
   }
@@ -205,7 +198,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxORMQAd6Msa96c_iDOQlH
   }
 
   function finish(ok) {
-    sending = false; $("send").disabled = false; $("send").textContent = "Отправить данные"; $("status").textContent = "";
+    sending = false; $("send").disabled = false; $("send").textContent = "Отправить анкету"; $("status").textContent = "";
     if (ok) {
       ["fio", "bd", "ser", "num", "who", "when"].forEach(function (id) { $(id).value = ""; });
       $("agree").checked = false;
