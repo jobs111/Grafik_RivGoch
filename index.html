@@ -7,10 +7,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F3F5F8">
-<title>Анкета для оформления — Рив Гош, декабрь</title>
+<title>Контакты для связи — Рив Гош, декабрь</title>
 <style>
-:root{--bg:#F3F5F8;--card:#fff;--ink:#17202B;--mute:#5E6B7A;--line:#D7DEE7;--acc:#1E5BD0;--acc-ink:#fff;--soft:#E6EEFB;--ok:#0D5E37;--ok-bg:#D8F1E4;--err:#9B2222}
-@media (prefers-color-scheme:dark){:root{--bg:#0F151D;--card:#18212C;--ink:#E7EDF4;--mute:#9AA7B6;--line:#2B3644;--acc:#6FA3FF;--acc-ink:#0B1220;--soft:#1B2A40;--ok:#8BE3B6;--ok-bg:#123A29;--err:#FFA5A5}}
+:root{--bg:#F3F5F8;--card:#fff;--ink:#17202B;--mute:#5E6B7A;--line:#D7DEE7;--acc:#1E5BD0;--acc-ink:#fff;--soft:#E6EEFB;--err:#9B2222}
+@media (prefers-color-scheme:dark){:root{--bg:#0F151D;--card:#18212C;--ink:#E7EDF4;--mute:#9AA7B6;--line:#2B3644;--acc:#6FA3FF;--acc-ink:#0B1220;--soft:#1B2A40;--err:#FFA5A5}}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -20,17 +20,12 @@ h1{font-size:25px;line-height:1.2;margin:6px 0 8px}
 .lead{color:var(--mute);margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .trust{background:var(--soft);border-color:transparent}
-.trust ul{margin:8px 0 0;padding-left:20px}
-.trust li{margin:4px 0}
 h2{font-size:17px;margin:0 0 4px}
 label.f{display:block;font-weight:600;margin:16px 0 6px}
 .first{margin-top:4px!important}
 .sub{font-weight:400;color:var(--mute);font-size:14px}
-label.sub{display:block;margin-bottom:4px}
-input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;-webkit-appearance:none;appearance:none}
-textarea{min-height:84px;resize:vertical}
-input.bad,textarea.bad{border-color:var(--err)}
-.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+input[type=text],input[type=tel]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;-webkit-appearance:none;appearance:none}
+input.bad{border-color:var(--err)}
 .err{color:var(--err);font-size:14px;margin:6px 0 0}
 .err:empty{display:none}
 .chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;margin-top:20px}
@@ -42,65 +37,49 @@ input.bad,textarea.bad{border-color:var(--err)}
 .hint{font-size:14px;color:var(--mute);margin:8px 0 0;min-height:20px}
 .done{text-align:center}
 .done .big{font-size:44px;line-height:1}
-.badge{display:inline-block;background:var(--ok-bg);color:var(--ok);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;margin-top:6px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
 <div id="formView">
-<h1>Анкета для оформления на смены</h1>
-<p class="lead">Рив Гош, ТРК «Лотос Плаза», декабрь. Агентство оформляет всех, кто выходит на смены, поэтому нужны паспортные данные. Займёт пару минут — держи паспорт под рукой 🙂</p>
+<h1>Контакты для связи</h1>
+<p class="lead">Рив Гош, ТРК «Лотос Плаза», декабрь. Оставь, пожалуйста, номер телефона — чтобы быстро связаться по сменам, если что-то поменяется. Займёт минуту 🙂</p>
 
 <section class="card trust">
-<p style="margin:0">💜 Анкета приходит напрямую Даниилу — он передаст данные агентству, чтобы тебя оформили на смены.</p>
+<p style="margin:0">💜 Номер приходит напрямую Даниилу и нужен только для связи по проекту.</p>
 </section>
 
 <form id="f" class="card" novalidate autocomplete="on" onsubmit="return false">
-<label class="f first" for="fio">ФИО полностью</label>
-<input type="text" id="fio" autocomplete="name" placeholder="Иванова Анна Сергеевна" maxlength="80" enterkeyhint="next">
+<label class="f first" for="fio">Имя и фамилия</label>
+<input type="text" id="fio" autocomplete="name" placeholder="Анна Иванова" maxlength="80" enterkeyhint="next">
 <p class="err" id="e_fio"></p>
 
-<label class="f" for="city">Город</label>
-<input type="text" id="city" value="Петрозаводск" autocomplete="address-level2" maxlength="40" enterkeyhint="next">
-<p class="err" id="e_city"></p>
+<label class="f" for="tel">Номер телефона</label>
+<input type="tel" id="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 123-45-67" maxlength="18" enterkeyhint="next">
+<p class="err" id="e_tel"></p>
 
-<label class="f" for="bd">Дата рождения <span class="sub">— ДД.ММ.ГГГГ</span></label>
-<input type="text" id="bd" inputmode="numeric" placeholder="01.01.2005" maxlength="10" autocomplete="bday" enterkeyhint="next">
-<p class="err" id="e_bd"></p>
+<label class="f" for="tg">Ник в Telegram <span class="sub">— если есть</span></label>
+<input type="text" id="tg" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@anna" maxlength="40" enterkeyhint="done">
+<p class="err" id="e_tg"></p>
 
-<span class="f" style="display:block;font-weight:600;margin:16px 0 6px">Паспорт</span>
-<div class="row2">
-<div><label class="sub" for="ser">Серия</label><input type="text" id="ser" inputmode="numeric" placeholder="1234" maxlength="4" autocomplete="off"></div>
-<div><label class="sub" for="num">Номер</label><input type="text" id="num" inputmode="numeric" placeholder="567890" maxlength="6" autocomplete="off"></div>
-</div>
-<p class="err" id="e_pass"></p>
-
-<label class="f" for="who">Кем выдан <span class="sub">— как в паспорте</span></label>
-<textarea id="who" maxlength="300" placeholder="МВД по Республике Карелия" autocomplete="off"></textarea>
-<p class="err" id="e_who"></p>
-
-<label class="f" for="when">Дата выдачи <span class="sub">— ДД.ММ.ГГГГ</span></label>
-<input type="text" id="when" inputmode="numeric" placeholder="15.06.2021" maxlength="10" autocomplete="off" enterkeyhint="done">
-<p class="err" id="e_when"></p>
-
-<label class="chk"><input type="checkbox" id="agree"><span>Согласна на обработку персональных данных для оформления на проект</span></label>
+<label class="chk"><input type="checkbox" id="agree"><span>Согласна, что номер будет использоваться для связи по проекту</span></label>
 <p class="err" id="e_agree"></p>
 </form>
 
-<button type="button" class="btn pri" id="send">Отправить анкету</button>
+<button type="button" class="btn pri" id="send">Отправить</button>
 <p class="hint" id="status" role="status"></p>
 </div>
 
 <section class="card done" id="okView" hidden>
 <div class="big">💜</div>
 <h2 style="margin-top:12px">Готово, спасибо!</h2>
-<p class="lead" style="margin:10px 0 0">Анкета отправлена, больше ничего делать не нужно. Если захочешь что-то поправить — просто напиши Даниилу в Telegram.</p>
+<p class="lead" style="margin:10px 0 0">Номер отправлен, больше ничего делать не нужно.</p>
 </section>
 
 <section class="card" id="failView" hidden>
 <h2>Не получилось отправить</h2>
-<p class="lead" style="margin:6px 0 12px">Проверь интернет и нажми «Попробовать ещё раз». Если снова не выйдет — напиши Даниилу в Telegram, он подскажет.</p>
+<p class="lead" style="margin:6px 0 12px">Проверь интернет и нажми «Попробовать ещё раз». Если снова не выйдет — напиши Даниилу в Telegram.</p>
 <button type="button" class="btn pri" id="retry">Попробовать ещё раз</button>
 <a class="btn sec" href="https://t.me/BroniDan">✈️ Написать Даниилу</a>
 </section>
@@ -112,66 +91,48 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxORMQAd6Msa96c_iDOQlH
   "use strict";
   function $(id) { return document.getElementById(id); }
   var sending = false;
-
-  function dateMask(el) {
-    el.addEventListener("input", function () {
-      var d = el.value.replace(/\D/g, "").slice(0, 8), out = d;
-      if (d.length > 4) out = d.slice(0, 2) + "." + d.slice(2, 4) + "." + d.slice(4);
-      else if (d.length > 2) out = d.slice(0, 2) + "." + d.slice(2);
-      el.value = out;
-    });
-  }
-  function digits(el, n) { el.addEventListener("input", function () { el.value = el.value.replace(/\D/g, "").slice(0, n); }); }
-  dateMask($("bd")); dateMask($("when")); digits($("ser"), 4); digits($("num"), 6);
-  $("ser").addEventListener("input", function () { if ($("ser").value.length === 4 && !$("num").value) $("num").focus(); });
-
-  function parseDate(s) {
-    var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s); if (!m) return null;
-    var d = +m[1], mo = +m[2], y = +m[3], dt = new Date(y, mo - 1, d);
-    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
-    return dt;
-  }
-  function mark(el, bad) { if (el) { if (bad) el.classList.add("bad"); else el.classList.remove("bad"); } }
   function clean(v) { return v.replace(/\s+/g, " ").trim(); }
 
+  /* телефон: оставляем цифры, приводим к +7 XXX XXX-XX-XX */
+  function phoneDigits(v) {
+    var d = v.replace(/\D/g, "");
+    if (d.length === 11 && (d[0] === "8" || d[0] === "7")) d = "7" + d.slice(1);
+    else if (d.length === 10 && d[0] === "9") d = "7" + d;
+    return d;
+  }
+  function phonePretty(d) {
+    return "+7 " + d.slice(1, 4) + " " + d.slice(4, 7) + "-" + d.slice(7, 9) + "-" + d.slice(9, 11);
+  }
+  $("tel").addEventListener("blur", function () {
+    var d = phoneDigits($("tel").value);
+    if (d.length === 11 && d[0] === "7") $("tel").value = phonePretty(d);
+  });
+  function tgClean(v) {
+    v = v.trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i, "").replace(/^@+/, "");
+    return v ? "@" + v : "";
+  }
+
   function validate() {
-    var first = null, now = new Date();
-    function rule(errId, el, msg, focusEl) {
+    var first = null;
+    function rule(errId, el, msg) {
       $(errId).textContent = msg || "";
-      mark(el, !!msg);
-      if (msg && !first) first = focusEl || el;
+      if (el) { if (msg) el.classList.add("bad"); else el.classList.remove("bad"); }
+      if (msg && !first) first = el || $("agree");
     }
-    var fio = clean($("fio").value);
-    rule("e_fio", $("fio"), fio.split(" ").length < 2 ? "Впиши фамилию, имя и отчество полностью" : "");
-    rule("e_city", $("city"), clean($("city").value).length < 2 ? "Впиши город" : "");
-    var bd = parseDate($("bd").value), bdMsg = "";
-    if (!bd) bdMsg = "Дата в формате ДД.ММ.ГГГГ, например 01.01.2005";
-    else { var age = (now - bd) / 31557600000; if (age < 14 || age > 80) bdMsg = "Проверь дату рождения"; }
-    rule("e_bd", $("bd"), bdMsg);
-    var sOk = $("ser").value.length === 4, nOk = $("num").value.length === 6;
-    mark($("ser"), !sOk); mark($("num"), !nOk);
-    rule("e_pass", null, !sOk ? "Серия — 4 цифры" : (!nOk ? "Номер — 6 цифр" : ""), !sOk ? $("ser") : $("num"));
-    rule("e_who", $("who"), clean($("who").value).length < 5 ? "Перепиши, кем выдан паспорт" : "");
-    var w = parseDate($("when").value), wMsg = "";
-    if (!w) wMsg = "Дата в формате ДД.ММ.ГГГГ";
-    else if (w > now || (bd && w <= bd)) wMsg = "Проверь дату выдачи";
-    rule("e_when", $("when"), wMsg);
-    rule("e_agree", null, $("agree").checked ? "" : "Поставь галочку, чтобы отправить", $("agree"));
+    rule("e_fio", $("fio"), clean($("fio").value).split(" ").length < 2 ? "Впиши имя и фамилию" : "");
+    var d = phoneDigits($("tel").value);
+    rule("e_tel", $("tel"), (d.length === 11 && d[0] === "7") ? "" : "Проверь номер: 11 цифр, например +7 900 123-45-67");
+    var t = tgClean($("tg").value);
+    rule("e_tg", $("tg"), (!t || /^@[A-Za-z0-9_]{4,32}$/.test(t)) ? "" : "Ник — латиница, цифры и _, например @anna_ivanova");
+    rule("e_agree", null, $("agree").checked ? "" : "Поставь галочку, чтобы отправить");
     if (first) { try { first.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { first.scrollIntoView(); } }
     return !first;
   }
 
-  /* формат, который уже понимает скрипт таблицы */
+  /* формат, который уже понимает скрипт таблицы (лист «Телефоны» стоит первым) */
   function payload() {
-    return {
-      name: clean($("fio").value),
-      hours: clean($("city").value),
-      min: $("bd").value,
-      row: $("ser").value + " " + $("num").value,
-      reserve: $("agree").checked,
-      note: clean($("who").value),
-      days: { 1: $("when").value }
-    };
+    var d = phoneDigits($("tel").value);
+    return { name: clean($("fio").value), hours: phonePretty(d), min: tgClean($("tg").value), row: "", reserve: $("agree").checked, note: "", days: {} };
   }
 
   function postSend(body, cb) {
@@ -183,7 +144,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxORMQAd6Msa96c_iDOQlH
     } catch (e) { cb(null); }
   }
   function jsonp(body, cb) {
-    var name = "__pdCb" + Date.now(), el = document.createElement("script"), done = false, t;
+    var name = "__telCb" + Date.now(), el = document.createElement("script"), done = false, t;
     function end(ok) {
       if (done) return; done = true; clearTimeout(t);
       try { delete window[name]; } catch (e) { window[name] = undefined; }
@@ -198,9 +159,9 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxORMQAd6Msa96c_iDOQlH
   }
 
   function finish(ok) {
-    sending = false; $("send").disabled = false; $("send").textContent = "Отправить анкету"; $("status").textContent = "";
+    sending = false; $("send").disabled = false; $("send").textContent = "Отправить"; $("status").textContent = "";
     if (ok) {
-      ["fio", "bd", "ser", "num", "who", "when"].forEach(function (id) { $(id).value = ""; });
+      ["fio", "tel", "tg"].forEach(function (id) { $(id).value = ""; });
       $("agree").checked = false;
       $("formView").hidden = true; $("failView").hidden = true; $("okView").hidden = false;
       window.scrollTo(0, 0);
@@ -223,14 +184,12 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxORMQAd6Msa96c_iDOQlH
     });
   }
 
-  /* подсказка исчезает, как только поле начинают исправлять */
-  [["fio","e_fio"],["city","e_city"],["bd","e_bd"],["ser","e_pass"],["num","e_pass"],["who","e_who"],["when","e_when"],["agree","e_agree"]].forEach(function (p) {
-    function clr() { $(p[1]).textContent = ""; $(p[0]).classList.remove("bad"); if (p[1] === "e_pass") { $("ser").classList.remove("bad"); $("num").classList.remove("bad"); } $("status").textContent = ""; }
+  [["fio", "e_fio"], ["tel", "e_tel"], ["tg", "e_tg"], ["agree", "e_agree"]].forEach(function (p) {
+    function clr() { $(p[1]).textContent = ""; $(p[0]).classList.remove("bad"); $("status").textContent = ""; }
     $(p[0]).addEventListener("input", clr); $(p[0]).addEventListener("change", clr);
   });
   $("send").addEventListener("click", send);
   $("retry").addEventListener("click", send);
-  ["fio", "city", "who"].forEach(function (id) { $(id).addEventListener("blur", function () { $(id).value = clean($(id).value); }); });
 })();
 </script>
 </body>

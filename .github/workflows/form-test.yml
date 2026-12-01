@@ -1,0 +1,15 @@
+name: form-test
+on:
+  push:
+    paths: ['.github/workflows/form-test.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test row
+        run: |
+          URL="https://script.google.com/macros/s/AKfycbxORMQAd6Msa96c_iDOQlHFcm0rr7PaqGua10cEje_h0G4So2Z3RYRHGOrOGFqlXS5EBw/exec"
+          echo "--- POST:"
+          curl -sSL --max-time 60 -H 'Content-Type: text/plain;charset=utf-8' \
+            --data-binary '{"name":"ТЕСТ Телефон","hours":"+7 900 000-00-00","min":"@test_tg","row":"","reserve":true,"note":"","days":{}}' "$URL"
+          echo
